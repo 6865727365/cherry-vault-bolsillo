@@ -1,5 +1,5 @@
-const CAJA = 'cherry-f58becce30f4'
-const ARCHIVOS = ["./","assets/index-DR00B6Qc.js","assets/great-vibes-latin-400-normal-B5DA03An.woff2","assets/index-vwg7SzGB.css","assets/instrument-sans-latin-400-normal-fF1nkbBN.woff2","assets/instrument-sans-latin-500-normal-_R5RcWEg.woff2","assets/instrument-sans-latin-600-normal-CAH52eNe.woff2","icono-180.png","icono-192.png","icono-512.png","manifest.webmanifest"]
+const CAJA = 'cherry-bdcd869428b8'
+const ARCHIVOS = ["./","assets/index-YW6IamkZ.js","assets/great-vibes-latin-400-normal-B5DA03An.woff2","assets/index-USO3HeDw.css","assets/instrument-sans-latin-400-normal-fF1nkbBN.woff2","assets/instrument-sans-latin-500-normal-_R5RcWEg.woff2","assets/instrument-sans-latin-600-normal-CAH52eNe.woff2","icono-180.png","icono-192.png","icono-512.png","manifest.webmanifest"]
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CAJA).then((c) => c.addAll(ARCHIVOS.map((a) => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())))
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('cherry-') && x !== CAJA).map((x) => caches.delete(x)))).then(() => self.clients.claim())))
 self.addEventListener('fetch', (e) => {
